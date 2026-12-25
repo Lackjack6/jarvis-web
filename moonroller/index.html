@@ -56,6 +56,7 @@ h1 { font-size: clamp(50px, 15vw, 92px); font-weight: 800; line-height: .95; col
 </head>
 <body>
 <p id="wait">Lighting the lanterns…</p>
+<script>addEventListener('error', e => { const w = document.getElementById('wait'); if (!w.hidden && e.message) w.textContent = /WebGL/i.test(e.message) ? "This browser can't show 3D. Please open the link in Safari or Chrome." : "Something went wrong. Please refresh the page." })</script>
 <div id="hud" hidden>
   <div id="top"><span id="stars"></span><span id="time">0.0</span><button id="pause" aria-label="Pause">II</button></div>
   <div id="balance" role="img" aria-label="Balance"><i></i></div>
