@@ -43,6 +43,7 @@ h1 { font-size: clamp(44px, 13vw, 84px); font-weight: 800; line-height: .95; col
 #play { background: var(--coral); color: #3a0f14; border-radius: 30px; font-size: 24px; font-weight: 800; min-height: 60px; box-shadow: 0 6px 0 #b8473d; }
 #options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 #options button { background: rgba(43, 58, 134, .8); border-radius: 24px; font-size: 15px; }
+#options #full { grid-column: 1 / -1; }
 #how { font-size: 15px; }
 #love { position: fixed; left: 0; right: 0; top: calc(env(safe-area-inset-top) + 104px); display: flex; justify-content: center; pointer-events: none; }
 #love svg { width: min(46vw, 30vh); height: auto; animation: bloom .6s cubic-bezier(.2, 1.7, .4, 1) both, sway .7s .6s ease-in-out infinite alternate; filter: drop-shadow(0 0 22px #ff8fc4); }
@@ -95,7 +96,7 @@ body.lefty #jump { right: auto; left: 22px; } body.lefty #super { right: auto; l
   <div id="panel">
     <div id="levels"></div>
     <button id="play">Play</button>
-    <div id="options"><button id="wheel"></button><button id="hand"></button><button id="gfx"></button><button id="music"></button></div>
+    <div id="options"><button id="wheel"></button><button id="hand"></button><button id="gfx"></button><button id="music"></button><button id="full" hidden></button></div>
     <p id="how"></p>
   </div>
 </div>
@@ -879,6 +880,14 @@ $('gfx').onclick = () => { prefs.graphics = { auto: 'high', high: 'light', light
 $('music').onclick = () => { wake(); prefs.music = !prefs.music; keepPrefs(); options() }
 $('wheel').onclick = () => { prefs.wheel = ((prefs.wheel || 0) + 1) % WHEELS.length; keepPrefs(); options() }
 $('hand').onclick = () => { prefs.left = !prefs.left; keepPrefs(); options() }
+// Full screen, where the browser allows it. From the Home Screen the game already fills the screen.
+const page = document.documentElement, fullNow = () => document.fullscreenElement || document.webkitFullscreenElement
+const goFull = page.requestFullscreen || page.webkitRequestFullscreen
+const nameFull = () => { $('full').textContent = fullNow() ? 'Exit full screen' : 'Full screen' }
+$('full').hidden = !goFull || navigator.standalone === true || matchMedia('(display-mode: standalone)').matches
+$('full').onclick = () => { try { const done = fullNow() ? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : goFull.call(page); done?.catch(() => {}) } catch {} }
+for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(n, () => { nameFull(); resize() })
+nameFull()
 options(); applyGraphics(); $('wait').hidden = true; menu(); requestAnimationFrame(frame)
 // For testing from the console
 window.moonroller = { superJump, get now() { return { rush, charge, flying, magnet, shield, state, coins: rich10, near, home, clock, got, falls, wobble, ground, pos, vel, yaw, end: world.path.length } }, input, jump, step, begin, place, path: () => world.path, things: () => world.things, coins: () => world.coins, coinsHere: () => world.coins.length, floor }
