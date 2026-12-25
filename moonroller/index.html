@@ -32,7 +32,7 @@ button:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
 #stick { position: fixed; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 3px solid rgba(246, 241, 255, .45); }
 #stick i { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: var(--lamp); }
 #menu { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; padding: calc(env(safe-area-inset-top) + 7vh) 20px calc(env(safe-area-inset-bottom) + 26px); background: linear-gradient(rgba(16, 24, 63, .35), transparent 35%, transparent 50%, rgba(16, 24, 63, .88) 78%); }
-h1 { font-size: clamp(50px, 15vw, 92px); font-weight: 800; line-height: .95; color: var(--lamp); text-shadow: 0 5px 0 #a9562f, 0 12px 26px rgba(8, 10, 40, .7); }
+h1 { font-size: clamp(44px, 13vw, 84px); font-weight: 800; line-height: .95; color: var(--lamp); text-shadow: 0 5px 0 #a9562f, 0 12px 26px rgba(8, 10, 40, .7); }
 #tale { margin-top: 10px; text-shadow: 0 2px 6px #10183f; }
 #panel { width: min(420px, 100%); display: grid; gap: 12px; }
 #levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -44,14 +44,29 @@ h1 { font-size: clamp(50px, 15vw, 92px); font-weight: 800; line-height: .95; col
 #options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 #options button { background: rgba(43, 58, 134, .8); border-radius: 24px; font-size: 15px; }
 #how { font-size: 15px; }
-#joke { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(40, 4, 24, .6); }
-#joke svg { width: min(98vw, 92vh); height: auto; overflow: visible; animation: slam .55s cubic-bezier(.2, 1.7, .4, 1) both, cackle .19s .55s ease-in-out infinite alternate; filter: drop-shadow(0 0 34px #ff5a1f); }
-#joke text { font: 800 41px "Baloo 2", "Trebuchet MS", sans-serif; fill: #3a0512; text-anchor: middle; }
-@keyframes slam { from { transform: scale(0) rotate(-200deg); } to { transform: none; } }
-@keyframes cackle { from { transform: rotate(-2.5deg); } to { transform: translateY(-9px) rotate(2.5deg); } }
-@media (prefers-reduced-motion: reduce) { #joke svg { animation: none; } }
+#love { position: fixed; left: 0; right: 0; top: calc(env(safe-area-inset-top) + 104px); display: flex; justify-content: center; pointer-events: none; }
+#love svg { width: min(46vw, 30vh); height: auto; animation: bloom .6s cubic-bezier(.2, 1.7, .4, 1) both, sway .7s .6s ease-in-out infinite alternate; filter: drop-shadow(0 0 22px #ff8fc4); }
+#love text { font: 800 36px "Baloo 2", "Trebuchet MS", sans-serif; fill: #5a1738; text-anchor: middle; }
+@keyframes bloom { from { transform: scale(0) rotate(-180deg); } to { transform: none; } }
+@keyframes sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg) scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { #love svg { animation: none; } }
+#super { pointer-events: auto; position: fixed; right: 126px; bottom: calc(env(safe-area-inset-bottom) + 22px); width: 78px; height: 78px; border-radius: 50%; font-size: 15px; font-weight: 800; background: linear-gradient(to top, #ffd24a var(--fill, 100%), rgba(16, 24, 63, .75) var(--fill, 100%)); color: #fff; text-shadow: 0 1px 4px #000; }
+#super.ready { animation: ready .7s ease-in-out infinite alternate; }
+@keyframes ready { to { box-shadow: 0 0 26px 8px #ffd24a; transform: scale(1.08); } }
+body.lefty #jump { right: auto; left: 22px; } body.lefty #super { right: auto; left: 126px; }
+#levels button { min-height: 52px; font-size: 15px; }
 #wait { position: fixed; inset: auto 0 45%; text-align: center; }
 @media (max-height: 480px) { #menu { right: 56%; padding: 10px 20px 10px max(24px, env(safe-area-inset-left)); overflow: auto; background: linear-gradient(90deg, rgba(16, 24, 63, .85), rgba(16, 24, 63, .4)); } h1 { font-size: 46px; } #panel { gap: 7px; } #levels button { font-size: 14px; padding: 5px 4px; } #play { min-height: 50px; } #how { font-size: 13px; } }
+/* iPad and other large touch screens */
+@media (pointer: coarse) and (min-width: 700px) and (min-height: 600px) {
+  #jump { width: 134px; height: 134px; font-size: 27px; right: 40px; bottom: calc(env(safe-area-inset-bottom) + 70px); }
+  #super { width: 108px; height: 108px; font-size: 20px; right: 196px; bottom: calc(env(safe-area-inset-bottom) + 50px); }
+  body.lefty #jump { right: auto; left: 40px; } body.lefty #super { right: auto; left: 196px; }
+  #stick { width: 164px; height: 164px; margin: -82px 0 0 -82px; }
+  #stick i { width: 70px; height: 70px; margin: -35px 0 0 -35px; }
+  #top { font-size: 23px; } #pause { width: 60px; min-height: 60px; } #balance { width: 380px; height: 16px; } #say { font-size: 30px; min-height: 42px; }
+  #panel { width: min(580px, 100%); } #levels button { min-height: 66px; font-size: 19px; } #options button { min-height: 56px; font-size: 18px; } #play { min-height: 72px; font-size: 30px; }
+}
 </style>
 </head>
 <body>
@@ -63,16 +78,16 @@ h1 { font-size: clamp(50px, 15vw, 92px); font-weight: 800; line-height: .95; col
   <p id="say" role="status"></p>
   <div id="stick" hidden><i></i></div>
   <button id="jump">Jump</button>
+  <button id="super">SUPER</button>
 </div>
-<div id="joke" role="alert" hidden>
+<div id="love" role="status" hidden>
   <svg viewBox="0 0 400 400">
-    <defs><radialGradient id="fire"><stop offset="0" stop-color="#ffe98a"/><stop offset=".6" stop-color="#ffb21f"/><stop offset="1" stop-color="#ff5a1f"/></radialGradient></defs>
-    <polygon points="200,7 272,113 395,149 316,250 320,378 200,334 80,378 84,250 5,149 128,113" fill="url(#fire)" stroke="#7a1022" stroke-width="12" stroke-linejoin="round"/>
-    <path d="M138 116l50 24q-8 26-30 20-20-8-20-44zM262 116l-50 24q8 26 30 20 20-8 20-44z" fill="#3a0512"/>
-    <circle cx="168" cy="146" r="6" fill="#ff2a2a"/><circle cx="232" cy="146" r="6" fill="#ff2a2a"/>
-    <text x="200" y="206">FUCK YOU</text><text x="200" y="246">BOUCHRA</text>
-    <path d="M132 262q68 26 136 0-14 62-68 62t-68-62z" fill="#3a0512"/>
-    <path d="M144 267l11 19 12-15 12 18 12-16 12 17 12-17 12 16 12-19 10 14 7-17q-56 18-112 0z" fill="#fff6dc"/>
+    <g fill="#ff6fae" stroke="#ffd3e6" stroke-width="7"><ellipse cx="200" cy="92" rx="54" ry="88" transform="rotate(0 200 200)"/><ellipse cx="200" cy="92" rx="54" ry="88" transform="rotate(45 200 200)"/><ellipse cx="200" cy="92" rx="54" ry="88" transform="rotate(90 200 200)"/><ellipse cx="200" cy="92" rx="54" ry="88" transform="rotate(135 200 200)"/><ellipse cx="200" cy="92" rx="54" ry="88" transform="rotate(180 200 200)"/><ellipse cx="200" cy="92" rx="54" ry="88" transform="rotate(225 200 200)"/><ellipse cx="200" cy="92" rx="54" ry="88" transform="rotate(270 200 200)"/><ellipse cx="200" cy="92" rx="54" ry="88" transform="rotate(315 200 200)"/></g>
+    <circle cx="200" cy="200" r="108" fill="#ffe58a" stroke="#fff6cf" stroke-width="9"/>
+    <circle cx="164" cy="158" r="9" fill="#5a1738"/><circle cx="236" cy="158" r="9" fill="#5a1738"/>
+    <circle cx="140" cy="180" r="12" fill="#ff8fb4" opacity=".8"/><circle cx="260" cy="180" r="12" fill="#ff8fb4" opacity=".8"/>
+    <path d="M184 168q16 17 32 0" fill="none" stroke="#5a1738" stroke-width="7" stroke-linecap="round"/>
+    <text x="200" y="232">BOUCHRA</text><text x="200" y="272">3JINA ♥</text>
   </svg>
 </div>
 <div id="menu" hidden>
@@ -80,7 +95,7 @@ h1 { font-size: clamp(50px, 15vw, 92px); font-weight: 800; line-height: .95; col
   <div id="panel">
     <div id="levels"></div>
     <button id="play">Play</button>
-    <div id="options"><button id="gfx"></button><button id="music"></button></div>
+    <div id="options"><button id="wheel"></button><button id="hand"></button><button id="gfx"></button><button id="music"></button></div>
     <p id="how"></p>
   </div>
 </div>
@@ -102,6 +117,12 @@ const LEVELS = [
   { name: 'Comet Bridge', sky: ['#1b0f3f', '#5a2a86', '#6fe0d2'], stone: '#b07fc0', parts: [
     [12, 0, 0, 5], [20, 60, 2, 3], [14, 0, 0, 5, 'beam'], [5, 0, 0, 0], [12, 0, 0, 3.6, 'gate'], [22, -80, 0, 2.8, 'star'], [16, 0, 0, 3.8, 'wind'], [14, 0, -2, 4, 'pusher'], [5, 0, 0, 0], [7, 0, 0, 3.4], [5, 0, 0, 0],
     [14, 0, 0, 4.2, 'gate'], [14, 0, 0, 5, 'beam'], [14, 0, 0, 5, 'beam'], [24, 90, 3, 2.7, 'star'], [16, 0, 0, 3.6, 'wind'], [5, 0, 0, 0], [12, 0, 0, 4, 'gate'], [14, 0, 0, 3.8, 'pusher'], [22, -70, 0, 2.6], [12, 0, 0, 7, 'end']] },
+  { name: 'Candy Sky', sky: ['#5b2a7a', '#e26fb0', '#ffd6c2'], stone: '#ff9ccb', leaves: ['#ff6fb5', '#7fe7ff', '#ffe26f'], fall: { color: '#ffd1ec', speed: 1.2, size: .16 }, parts: [
+    [14, 0, 0, 6], [20, 40, 1, 5], [5, 0, 0, 0], [20, 0, 0, 5, 'star'], [18, -50, 0, 4.4], [14, 0, 0, 5, 'gate'], [5, 0, 0, 0], [8, 0, 0, 4.4], [5, 0, 0, 0], [16, 0, 0, 5], [20, 60, 2, 4], [16, 0, 0, 5, 'pusher'], [14, 0, 0, 5, 'gate'], [20, -45, -2, 3.8, 'star'], [22, 0, 0, 4.6], [12, 0, 0, 7, 'end']] },
+  { name: 'Ember Falls', sky: ['#1a0610', '#7a1f2b', '#ff9446'], stone: '#8a5a58', leaves: ['#ff5a2a', '#ffb02a', '#c22b2b'], fall: { color: '#ff9a3a', speed: -1.4, size: .2 }, parts: [
+    [14, 0, 0, 6], [18, -35, 2, 4.4], [16, 0, 0, 5, 'beam'], [5, 0, 0, 0], [18, 0, 0, 4.4, 'star'], [14, 0, 0, 5, 'gate'], [22, 70, -2, 3.6], [5, 0, 0, 0], [14, 0, 0, 4.4, 'pusher'], [14, 0, 0, 5, 'beam'], [14, 0, 0, 5, 'gate'], [20, -60, 0, 3.4, 'star'], [5, 0, 0, 0], [9, 0, 0, 4], [5, 0, 0, 0], [20, 0, 0, 4.6], [12, 0, 0, 7, 'end']] },
+  { name: 'Frost Crown', sky: ['#061431', '#2c6fb5', '#d8f4ff'], stone: '#bfe3f5', leaves: ['#ffffff', '#9fd8ff', '#c9f2ea'], fall: { color: '#ffffff', speed: 1.8, size: .15 }, parts: [
+    [14, 0, 0, 6], [20, 55, 0, 4], [18, 0, 0, 4.4, 'wind'], [5, 0, 0, 0], [16, 0, 2, 4, 'star'], [14, 0, 0, 5, 'gate'], [22, -80, 0, 3.4], [16, 0, 0, 5, 'beam'], [5, 0, 0, 0], [18, 0, 0, 4.4, 'wind'], [14, 0, 0, 5, 'gate'], [22, 75, -3, 3.2, 'star'], [16, 0, 0, 4.6, 'pusher'], [5, 0, 0, 0], [20, 0, 0, 4.4], [12, 0, 0, 7, 'end']] },
 ]
 
 // ---- What is remembered, in this browser only
@@ -313,6 +334,38 @@ const wings = [], lids = []
   const band = mat('#c94a4a', { roughness: .6 }), gold = mat('#ffd27a', { roughness: .3, metalness: .5 })
   pip.add(mesh(new T.CylinderGeometry(.2, .28, .12, 24), band, 0, 1.73, -.04), mesh(new T.TorusGeometry(.275, .025, 8, 28).rotateX(Math.PI / 2), gold, 0, 1.68, -.04), mesh(new T.SphereGeometry(.13, 18, 14), new T.MeshBasicMaterial({ color: new T.Color(2.4, 1.6, .7) }), 0, 1.86, -.04), mesh(new T.CylinderGeometry(.06, .1, .05, 14), gold, 0, 1.99, -.04))
 }
+// Other wheels to ride
+const skin = (paint, more) => { const c = document.createElement('canvas'); c.width = 512; c.height = 256; paint(c.getContext('2d')); const map = new T.CanvasTexture(c); map.anisotropy = 8; return mat('#ffffff', { map, ...more }) }
+const sphere = new T.SphereGeometry(R, 40, 28)
+const disco = mesh(new T.IcosahedronGeometry(R, 3), mat('#8f9ad8', { metalness: .9, roughness: .22, flatShading: true, envMapIntensity: .9, emissive: '#3a2472', emissiveIntensity: .25 }))
+const lava = mesh(sphere, skin(c => { c.fillStyle = '#2a0d0a'; c.fillRect(0, 0, 512, 256); c.lineCap = 'round'; for (let i = 0; i < 70; i++) { c.strokeStyle = i % 3 ? '#ff6a14' : '#ffd23a'; c.lineWidth = 2 + hash(i, 1) * 6; let x = hash(i, 2) * 512, y = hash(i, 3) * 256; c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 4; k++) c.lineTo(x += (hash(i, k + 4) - .5) * 70, y += (hash(i, k + 9) - .5) * 55); c.stroke() } }, { emissive: '#ff5a10', emissiveIntensity: .45 }))
+const rainbow = mesh(sphere, skin(c => { ['#ff4d6d', '#ff9a3c', '#ffe14d', '#4ddf7a', '#3cc8ff', '#8a6bff', '#ff6bd6', '#ffffff'].forEach((k, i) => { c.fillStyle = k; c.fillRect(i * 64, 0, 64, 256) }) }, { roughness: .25 }))
+const tyre = new T.Group(), tyreSpin = new T.Group()
+tyreSpin.add(mesh(new T.TorusGeometry(.72, .28, 18, 40), mat('#1d1a2e', { roughness: .7 })), mesh(new T.CylinderGeometry(.5, .5, .3, 32).rotateX(Math.PI / 2), mat('#ffd36a', { metalness: .8, roughness: .2, envMapIntensity: 1.5 })))
+for (let i = 0; i < 6; i++) { const q = i * Math.PI / 3; for (const d of [-1, 1]) { const spoke = mesh(new T.BoxGeometry(.12, .9, .06), mat('#ff5f7d', { emissive: '#d01c4a', emissiveIntensity: .5 }), 0, 0, d * .18); spoke.rotation.z = q; tyreSpin.add(spoke) } }
+for (const [d, k] of [[-.25, '#4ff2ff'], [.25, '#ff5fd2']]) tyreSpin.add(mesh(new T.TorusGeometry(.93, .045, 8, 48), new T.MeshBasicMaterial({ color: new T.Color(k).multiplyScalar(1.3) }), 0, 0, d))
+for (let i = 0; i < 18; i++) { const q = i * Math.PI / 9, tread = mesh(new T.BoxGeometry(.16, .07, .46), mat('#ffd36a', { emissive: '#a86400', emissiveIntensity: .5 }), Math.cos(q) * .99, Math.sin(q) * .99, 0); tread.rotation.z = q + Math.PI / 2; tyreSpin.add(tread) }
+tyreSpin.scale.z = 1.7; tyre.add(tyreSpin); tyre.rotation.order = 'YXZ'
+const moonBall = ball.children[0]
+ball.add(disco, lava, rainbow); shade(ball); shade(tyre); hero.add(tyre)
+const WHEELS = [['Moon', moonBall], ['Disco', disco], ['Lava', lava], ['Rainbow', rainbow], ['Racing tyre', tyre]]
+const wearWheel = () => WHEELS.forEach(([, m], i) => { m.visible = i === (prefs.wheel || 0) % WHEELS.length })
+const bubble = mesh(new T.SphereGeometry(1.75, 32, 22), new T.MeshBasicMaterial({ color: '#7dffd8', transparent: true, opacity: .2, depthWrite: false, blending: T.AdditiveBlending }), 0, .55, 0)
+bubble.visible = false; hero.add(bubble)
+const rings = Array.from({ length: 6 }, () => { const m = mesh(new T.RingGeometry(.82, 1, 48).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending })); m.visible = false; m.userData.life = 0; scene.add(m); return m })
+let nextRing = 0
+const heartShape = new T.Shape(); heartShape.moveTo(0, -.5); heartShape.bezierCurveTo(-.9, .05, -.55, .75, 0, .3); heartShape.bezierCurveTo(.55, .75, .9, .05, 0, -.5)
+const heartGeo = new T.ExtrudeGeometry(heartShape, { depth: .14, bevelEnabled: true, bevelSize: .05, bevelThickness: .06, bevelSegments: 2 }).center()
+const heartMats = ['#ff3d7f', '#ff7ab8', '#ff4d5e'].map(c => mat(c, { emissive: c, emissiveIntensity: .7, roughness: .3 }))
+const hearts = Array.from({ length: 48 }, (_, i) => { const m = mesh(heartGeo, heartMats[i % 3]); m.visible = false; m.userData.life = 0; scene.add(m); return m })
+let nextHeart = 0, heartDue = 0
+function dropHeart() { const m = hearts[nextHeart = (nextHeart + 1) % hearts.length]; m.position.set(pos.x + (Math.random() - .5) * 2.2, pos.y + Math.random() * 1.6 - .3, pos.z + (Math.random() - .5) * 2.2); m.userData = { life: 1, size: .35 + Math.random() * .45, spin: Math.random() * 6 }; m.visible = true }
+function driftHearts(dt, t) {
+  if (state === 'play' && rush > 0 && (heartDue -= dt) <= 0) { heartDue = .055; dropHeart() }
+  for (const m of hearts) { if (!m.visible) continue; const u = m.userData; u.life -= dt * .75; m.visible = u.life > 0; m.position.y += dt * 1.6; m.rotation.y = t * 3 + u.spin; m.scale.setScalar(u.size * Math.min(1, u.life * 2)) }
+}
+function wave(x, y, z, color, big = 6) { const m = rings[nextRing = (nextRing + 1) % rings.length]; m.position.set(x, y, z); m.material.color.set(color).multiplyScalar(.8); m.userData = { life: 1, big }; m.visible = true }
+
 const shadow = mesh(new T.CircleGeometry(.95, 28), new T.MeshBasicMaterial({ color: '#0b0f33', transparent: true, opacity: .4, depthWrite: false }))
 shadow.rotation.x = -Math.PI / 2
 shade(hero.add(ball, pip)); fluff.forEach(l => { l.castShadow = false })
@@ -403,7 +456,7 @@ function build(n) {
       g.add(t.m)
     }
     if (t.what === 'beam') {
-      t.arm = new T.Group(); t.half = p.w / 2 + .3; t.speed = (.8 + n * .2) * (seed() < .5 ? 1 : -1); t.phase = seed() * 6
+      t.arm = new T.Group(); t.half = p.w / 2 + .3; t.speed = (.8 + Math.min(n, 2) * .2) * (seed() < .5 ? 1 : -1); t.phase = seed() * 6
       const bar = mesh(new T.CylinderGeometry(.22, .24, t.half, 20), coral, t.half / 2, 1, 0); bar.rotation.z = Math.PI / 2
       for (let i = 1; i < 4; i++) t.arm.add(mesh(new T.CylinderGeometry(.27, .27, .12, 20).rotateZ(Math.PI / 2), brass, t.half * i / 4, 1, 0))
       t.arm.add(bar, mesh(new T.SphereGeometry(.42, 24, 18), brass, t.half, 1, 0)); g.add(mesh(new T.CylinderGeometry(.3, .46, 1.7, 20), dark, 0, .85, 0), mesh(new T.SphereGeometry(.34, 20, 14), brass, 0, 1.72, 0), t.arm)
@@ -426,8 +479,29 @@ function build(n) {
   }
   const purse = instanced(new T.CylinderGeometry(.42, .42, .11, 28).rotateX(Math.PI / 2), mat('#ffcf3f', { emissive: '#d97a00', emissiveIntensity: .55, roughness: .22, metalness: .6, envMapIntensity: 1.2 }), coins.length), rims = instanced(new T.TorusGeometry(.4, .07, 8, 28), mat('#ffe48a', { emissive: '#ff9d1a', emissiveIntensity: .7, roughness: .2, metalness: .5 }), coins.length)
   purse.castShadow = true; group.add(purse, rims)
+  // Jump pads, speed arrows, magnets and shields, on calm straight stretches
+  const extras = [], calmAt = (i, ahead) => path.slice(i - 2, i + ahead).every(p => p.w) && i + ahead < path.length - 8 && Math.abs(path[i + ahead].a - path[i].a) < .45 && !things.some(t => t.at > i - 6 && t.at < i + ahead && t.what !== 'star' && t.what !== 'wind')
+  const KINDS = ['pad', 'magnet', 'boost', 'shield'], glowMat = c => new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(1.7) })
+  for (let i = 24, k = n; i < path.length - 30; i++) {
+    const kind = KINDS[k % 4]; if (!calmAt(i, kind === 'pad' || kind === 'boost' ? 16 : 4)) continue
+    const p = path[i], g = new T.Group(); g.position.set(p.x, p.y, p.z); g.rotation.y = -p.a
+    if (kind === 'pad') { g.add(mesh(new T.CylinderGeometry(1.15, 1.3, .22, 32), mat('#ff4fa0', { emissive: '#ff2d86', emissiveIntensity: .6 }), 0, .11, 0)); for (const q of [.45, .85]) g.add(mesh(new T.TorusGeometry(q, .07, 8, 32).rotateX(Math.PI / 2), glowMat('#ffd1f0'), 0, .24, 0)) }
+    else if (kind === 'boost') for (let q = 0; q < 3; q++) for (const d of [-1, 1]) { const bar = mesh(new T.BoxGeometry(1.1, .06, .24), glowMat('#4ff2ff'), d * .42, .06, -q * .75); bar.rotation.y = d * .6; g.add(bar) }
+    else if (kind === 'magnet') { g.add(mesh(new T.TorusGeometry(.45, .17, 12, 24, Math.PI), mat('#ff4a4a', { emissive: '#d01515', emissiveIntensity: .7 }), 0, 1.3, 0)); for (const d of [-1, 1]) g.add(mesh(new T.BoxGeometry(.34, .3, .34), glowMat('#e8f4ff'), d * .45, 1.15, 0)) }
+    else g.add(mesh(new T.IcosahedronGeometry(.55, 1), new T.MeshBasicMaterial({ color: '#7dffd8', wireframe: true }), 0, 1.3, 0), mesh(new T.SphereGeometry(.28, 16, 12), glowMat('#7dffd8'), 0, 1.3, 0))
+    group.add(g); extras.push({ kind, g, p, at: i, used: -9 }); k++; i += 27
+  }
+  // Weather of this world
+  if (L.fall) {
+    const N = 500, pts = []; for (let i = 0; i < N; i++) pts.push(seed() * 50, seed() * 30, seed() * 50)
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pts, 3))
+    const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: skyColors.t, size: flyMat.uniforms.size, map: { value: dot }, col: { value: new T.Color(L.fall.color).multiplyScalar(1.4) }, speed: { value: L.fall.speed }, big: { value: L.fall.size } },
+      vertexShader: 'uniform float t,size,speed,big; void main(){ vec3 p=position; p.y-=t*speed*2.; p.x+=sin(t*.7+position.z)*1.2; p=mod(p-cameraPosition+vec3(25.,15.,25.),vec3(50.,30.,50.))+cameraPosition-vec3(25.,15.,25.); vec4 m=viewMatrix*vec4(p,1.); gl_PointSize=size*big/max(3.,-m.z); gl_Position=projectionMatrix*m; }',
+      fragmentShader: 'uniform sampler2D map; uniform vec3 col; void main(){ gl_FragColor=vec4(col,texture2D(map,gl_PointCoord).a); }' })
+    const w = new T.Points(geo, m); w.frustumCulled = false; group.add(w)
+  }
   // Islands with trees, lit houses and waterfalls
-  const rock = mat('#6a5f9c', { flatShading: true, normalMap: rockBumps, roughness: 1 }), grass = mat('#3f9f7c', { normalMap: rockBumps, roughness: .95 }), bark = mat('#5a4058'), trees = ['#e8809c', '#f0a24c', '#5cc7a2'].map(c => mat(c, { normalMap: rockBumps, roughness: .9 })), wall = mat('#f0dcc0'), roof = mat('#c4524a'), window_ = new T.MeshBasicMaterial({ color: new T.Color(2.4, 1.5, .55) })
+  const rock = mat('#6a5f9c', { flatShading: true, normalMap: rockBumps, roughness: 1 }), grass = mat('#3f9f7c', { normalMap: rockBumps, roughness: .95 }), bark = mat('#5a4058'), trees = (L.leaves || ['#e8809c', '#f0a24c', '#5cc7a2']).map(c => mat(c, { normalMap: rockBumps, roughness: .9 })), wall = mat('#f0dcc0'), roof = mat('#c4524a'), window_ = new T.MeshBasicMaterial({ color: new T.Color(2.4, 1.5, .55) })
   for (let i = 0; i < 26; i++) {
     const p = path[Math.floor(seed() * path.length)], d = seed() < .5 ? -1 : 1, far = 15 + seed() * 40, s = 2.2 + seed() * 4.2
     const px = p.x + Math.cos(p.a) * d * far, pz = p.z + Math.sin(p.a) * d * far
@@ -460,7 +534,7 @@ function build(n) {
   const u = sea.material.uniforms; u.light.value.set(L.sky[2]).lerp(new T.Color('#ffffff'), .5); u.dark.value.set(L.sky[1]).lerp(new T.Color(L.sky[0]), .35); u.far.value.set(L.sky[2]).lerp(new T.Color(L.sky[1]), .2)
   sea.position.y = Math.min(...path.map(p => p.y)) - 18
   reflectSky(); scene.add(group)
-  world = { group, path, things, coins, purse, rims, stars: things.filter(t => t.what === 'star').length }
+  world = { group, path, things, extras, coins, purse, rims, stars: things.filter(t => t.what === 'star').length }
   level = n
 }
 
@@ -487,10 +561,10 @@ function music() {
     band = audio.createGain(); band.gain.value = 0; const echo = audio.createDelay(1), back = audio.createGain(), low = audio.createBiquadFilter(); echo.delayTime.value = .42; back.gain.value = .36; low.frequency.value = 2400
     band.connect(low).connect(audio.destination); low.connect(echo).connect(back).connect(echo); back.connect(audio.destination)
   }
-  band.gain.setTargetAtTime(prefs.music && !document.hidden ? (state === 'paused' ? .35 : state === 'joke' ? 0 : 1) : 0, audio.currentTime, .3)
+  band.gain.setTargetAtTime(prefs.music && !document.hidden ? (state === 'paused' ? .35 : 1) : 0, audio.currentTime, .3)
   if (due < audio.currentTime) due = audio.currentTime + .1
   while (due < audio.currentTime + .4) {
-    const chord = CHORDS[level][Math.floor(beat / 8) % 4], q = beat % 8
+    const chord = CHORDS[level % 3][Math.floor(beat / 8) % 4], q = beat % 8
     if (!q) chord.forEach(m => note(m, due, 4.6, .022, 'triangle', 1.1))
     if (hash(beat % 32, level + 5) < (q % 2 ? .5 : .85)) note(chord[Math.floor(hash(beat % 32, level + 11) * 4)] + (hash(beat % 32, 3) < .4 ? 24 : 12), due, 1.5, .034, 'sine', .008)
     due += .42; beat++
@@ -500,18 +574,18 @@ setInterval(music, 120)
 
 // ---- Play
 const pos = V(0, 0, 0), vel = V(0, 0, 0), input = { x: 0, y: 0 }, keys = new Set()
-let state = 'menu', wobble = 0, near = 0, home = 0, clock = 0, got = 0, falls = 0, ground = true, yaw = 0, facing = 0, wantJump = 0, fallTime = 0, spin = 0, rich10 = 0, shake = 0, squash = 0, squashing = 0, blink = 2, lean = V(0, 0, 0), sayUntil = 0
+let rush = 0, coyote = 0, air2 = 0, held = false, charge = 1, flying = 0, magnet = 0, shield = 0, boost = 0, kick = 0, flip = 0, roll = 0, state = 'menu', wobble = 0, near = 0, home = 0, clock = 0, got = 0, falls = 0, ground = true, yaw = 0, facing = 0, wantJump = 0, fallTime = 0, spin = 0, rich10 = 0, shake = 0, squash = 0, squashing = 0, blink = 2, lean = V(0, 0, 0), sayUntil = 0
 const say = (text, ms = 1800) => { $('say').textContent = text; sayUntil = performance.now() + ms }
 
 function place(index) {
   const p = world.path[index]
-  pos.set(p.x, p.y + R + .02, p.z); vel.set(0, 0, 0); wobble = 0; near = index; yaw = facing = p.a; ground = true; wantJump = 0; fallTime = 0; pip.rotation.set(0, 0, 0); pip.position.set(0, R * .94, 0); lean.set(0, 0, 0)
+  pos.set(p.x, p.y + R + .02, p.z); vel.set(0, 0, 0); wobble = 0; near = index; yaw = facing = p.a; ground = true; wantJump = 0; fallTime = 0; rush = coyote = air2 = flying = boost = flip = 0; hideLove(); held = false; pip.rotation.set(0, 0, 0); pip.position.set(0, R * .94, 0); lean.set(0, 0, 0)
 }
 function begin(n) {
   if (n !== level || !world) build(n)
   world.things.forEach(t => { t.seen = false; if (t.what === 'star') t.m.visible = true; if (t.what === 'gate') { t.m.material.color.set('#8df0c8'); t.m.material.emissive.set('#8df0c8') } })
-  home = 7; clock = 0; got = 0; falls = 0; rich10 = 0; world.coins.forEach(c => { c.got = false }); place(home); state = 'play'
-  $('menu').hidden = true; $('hud').hidden = false; say(['Drag to roll. Jump over the gaps.', 'Lean against the wind.', 'Slow is smooth.'][n], 3500); show()
+  home = 7; charge = 1; magnet = shield = 0; world.extras.forEach(e => { e.used = -9; e.g.visible = true }); clock = 0; got = 0; falls = 0; rich10 = 0; world.coins.forEach(c => { c.got = false }); place(home); state = 'play'
+  $('menu').hidden = true; $('hud').hidden = false; say(['Drag to roll. Jump twice to fly far.', 'Lean against the wind.', 'Slow is smooth.', 'Bounce on the pink pads!', 'Too hot to fall.', 'Mind the ice wind.'][n], 3500); show()
 }
 const show = () => { $('stars').textContent = `★ ${got}/${world.stars}  ● ${rich10}` }
 
@@ -527,11 +601,11 @@ function floor(x, z) {
   if (!here.w || Math.abs(side) > here.w / 2 + .12 || least > 60) return null
   return { y: p.y + (q.y - p.y) * Math.min(1, Math.abs(along)), slope: (path[Math.min(path.length - 1, at + 1)].y - path[Math.max(0, at - 1)].y) / 2, a: p.a }
 }
-function hit(nx, nz, force) { vel.x += nx * force; vel.z += nz * force; vel.y = Math.max(vel.y, 2.4); ground = false; wobble += .42; tone(170, .2, 'square', .08, -90); shake = .5; burst(26, pos.x - nx * R, pos.y, pos.z - nz * R, '#ffc35a', { speed: 6, up: 6, size: .16, life: .7, heavy: 12 }); say('Whoa!', 700) }
+function hit(nx, nz, force) { if (rush > 0) return; if (shield) { shield = 0; wave(pos.x, pos.y, pos.z, '#7dffd8', 7); chime([988, 740]); return say('Shield saved you!', 1000) } vel.x += nx * force; vel.z += nz * force; vel.y = Math.max(vel.y, 2.4); ground = false; wobble += .42; tone(170, .2, 'square', .08, -90); shake = .5; burst(26, pos.x - nx * R, pos.y, pos.z - nz * R, '#ffc35a', { speed: 6, up: 6, size: .16, life: .7, heavy: 12 }); say('Whoa!', 700) }
 
 function lose(text) {
   if (state !== 'play') return
-  state = 'fall'; fallTime = 0; falls++; spin = 5 + Math.random() * 4; tone(420, .7, 'sine', .14, -330); say(text, 1300)
+  state = 'fall'; rush = flying = boost = 0; hideLove(); fallTime = 0; falls++; spin = 5 + Math.random() * 4; tone(420, .7, 'sine', .14, -330); say(text, 1300)
 }
 function step(dt) {
   clock += dt
@@ -540,27 +614,53 @@ function step(dt) {
   let iy = input.y + (keys.has('ArrowUp') || keys.has('KeyW') ? 1 : 0) - (keys.has('ArrowDown') || keys.has('KeyS') ? 1 : 0)
   const size = Math.hypot(ix, iy); if (size > 1) { ix /= size; iy /= size }
   const s = Math.sin(yaw), c = Math.cos(yaw), ax = c * ix + s * iy, az = s * ix - c * iy
-  const push = ground ? 13 : 6
+  const push = ground ? (boost > 0 ? 17 : 13) : 7.5
   vel.x += ax * push * dt; vel.z += az * push * dt
-  const speed = Math.hypot(vel.x, vel.z), drag = Math.exp(-(ground ? (size > .1 ? .95 : 1.7) : .2) * dt)
+  const speed = Math.hypot(vel.x, vel.z), drag = Math.exp(-(ground ? (boost > 0 ? .35 : size > .1 ? .95 : 1.7) : .2) * dt)
   vel.x *= drag; vel.z *= drag
   if (ground && speed > 5 && (ax * vel.x + az * vel.z) / speed < -.55) wobble += dt * .75 // braking hard
   // The way itself
   const f = floor(pos.x, pos.z)
-  vel.y -= 21 * dt
+  vel.y -= (flying > 0 && vel.y < 2 && held ? 9 : 21) * dt
+  if (flying > 0) { // a super jump steers itself back over the road
+    const L = world.path.length, to = world.path[Math.min(L - 1, near + 5)], want = near > L - 22 ? 3 : 9, dx = to.x - pos.x, dz = to.z - pos.z, d = Math.hypot(dx, dz) || 1, k = Math.min(1, dt * 2.6)
+    vel.x += (dx / d * want + ax * 3 - vel.x) * k; vel.z += (dz / d * want + az * 3 - vel.z) * k; wobble = 0
+  }
+  if (rush > 0) {
+    rush -= dt; wobble = 0; flying = 0
+    if (rush <= 0 && near < world.path.length - 8 && world.path.slice(Math.max(0, near - 1), near + 8).some(p => !p.w)) rush = dt
+    const L = world.path.length, to = world.path[Math.min(L - 1, near + 4)], want = near > L - 20 ? 4 : 13, dx = to.x - pos.x, dz = to.z - pos.z, d = Math.hypot(dx, dz) || 1, k = Math.min(1, dt * 7)
+    vel.x += (dx / d * want + ax * 2 - vel.x) * k; vel.z += (dz / d * want + az * 2 - vel.z) * k
+    const high = world.path[near].y + R + .25; if (pos.y < high + .6) vel.y = (high - pos.y) * 9
+    if (rush <= 0) { const way = world.path[Math.min(L - 1, near + 3)].a; vel.x = Math.sin(way) * 4; vel.z = -Math.cos(way) * 4; vel.y = 0; yaw = way; hideLove() }
+  }
   if (f && ground) { vel.x -= Math.sin(f.a) * f.slope * 9 * dt; vel.z += Math.cos(f.a) * f.slope * 9 * dt }
   pos.x += vel.x * dt; pos.y += vel.y * dt; pos.z += vel.z * dt
   const under = f && pos.y - R <= f.y + .06 && pos.y - R > f.y - .75
   if (under) {
-    if (!ground && vel.y < -3) { const k = Math.min(1, -vel.y / 9); squashing = -3.4 * k; shake = Math.max(shake, k * .16); burst(8 + 12 * k | 0, pos.x, f.y + .15, pos.z, '#d9d2f5', { speed: 3.6 * k + 1, up: .9, size: .75 }) }
-    if (!ground && vel.y < -8.5) { wobble += .22; tone(110, .12, 'triangle', .12) }
-    pos.y = f.y + R; vel.y = Math.max(0, vel.y); ground = true
+    if (!ground && vel.y < -3) { const k = Math.min(1, -vel.y / 9); if (vel.y < -10) wave(pos.x, f.y + .1, pos.z, '#cbb8ff', 5); squashing = -3.4 * k; shake = Math.max(shake, k * .16); burst(8 + 12 * k | 0, pos.x, f.y + .15, pos.z, '#d9d2f5', { speed: 3.6 * k + 1, up: .9, size: .75 }) }
+    if (!ground && vel.y < -11 && flying <= 0) { wobble += .22; tone(110, .12, 'triangle', .12) }
+    pos.y = f.y + R; vel.y = Math.max(0, vel.y); ground = true; air2 = 1; coyote = .12; if (flying > 0 && flying < 3) flying = 0
   } else ground = false
-  if (wantJump > 0) { wantJump -= dt; if (under) { vel.y = 9.1; ground = false; wantJump = 0; tone(330, .18, 'sine', .12, 260) } }
+  coyote -= dt; flying -= dt; boost -= dt
+  if (wantJump > 0) {
+    wantJump -= dt
+    if (under || coyote > 0) { vel.y = 9.3; ground = false; wantJump = coyote = 0; tone(330, .18, 'sine', .12, 260) }
+    else if (air2 > 0 && flying <= 0) { air2 = 0; wantJump = 0; vel.y = 8.4; flip = 1; wave(pos.x, pos.y - 1, pos.z, '#8fe9ff', 3.4); tone(520, .2, 'triangle', .12, 420) }
+  }
+  charge = Math.min(1, charge + dt / 11); magnet = Math.max(0, magnet - dt)
+  for (const e of world.extras) {
+    if (Math.abs(e.at - near) > 3 || clock - e.used < 2) continue
+    const d = Math.hypot(pos.x - e.p.x, pos.z - e.p.z), h = pos.y - R - e.p.y
+    if (d > (e.kind === 'pad' ? 1.6 : 1.5) || h > 1.4 || h < -.5) continue
+    if (e.kind === 'pad') { e.used = clock; vel.y = 13.5; ground = false; coyote = 0; flying = 3.4; air2 = 1; kick = 1; wave(e.p.x, e.p.y + .3, e.p.z, '#ff6fc0', 8); burst(30, pos.x, e.p.y + .4, pos.z, '#ff8fd0', { speed: 5, up: 7, size: .18, life: .9, heavy: 8 }); tone(200, .45, 'sine', .15, 700); say('Boing!', 800) }
+    else if (e.kind === 'boost') { e.used = clock; boost = 2; kick = 1; const a = e.p.a; vel.x = Math.sin(a) * 11; vel.z = -Math.cos(a) * 11; tone(160, .6, 'sawtooth', .07, 900); say('Zoom!', 800) }
+    else if (e.g.visible) { e.g.visible = false; if (e.kind === 'magnet') { magnet = 9; say('Coin magnet!') } else { shield = 1; say('Shield on!') } wave(pos.x, pos.y - .8, pos.z, e.kind === 'magnet' ? '#ff6a6a' : '#7dffd8', 5); chime([660, 880, 1320]) }
+  }
   for (const c of world.coins) {
-    if (c.got || Math.abs(c.at - near) > 5 || Math.hypot(pos.x - c.x, pos.y - c.y, pos.z - c.z) > 1.45) continue
-    c.got = true; rich10++; show(); tone(1320 + rich10 % 10 * 70, .1, 'square', .035); setTimeout(() => tone(1980 + rich10 % 10 * 70, .22, 'square', .035), 60); burst(7, c.x, c.y, c.z, '#ffd24a', { speed: 3, up: 4, size: .13, life: .5, heavy: 8 })
-    if (rich10 % 10 === 0) return joke()
+    if (c.got || Math.abs(c.at - near) > (magnet ? 12 : 5) || Math.hypot(pos.x - c.x, pos.y - c.y, pos.z - c.z) > (magnet ? 6 : 1.45)) continue
+    c.got = true; rich10++; charge = Math.min(1, charge + .07); show(); tone(1320 + rich10 % 10 * 70, .1, 'square', .035); setTimeout(() => tone(1980 + rich10 % 10 * 70, .22, 'square', .035), 60); burst(7, c.x, c.y, c.z, '#ffd24a', { speed: 3, up: 4, size: .13, life: .5, heavy: 8 })
+    if (rich10 % 10 === 0 && rush <= 0) love()
   }
   // What waits on the way
   for (const t of world.things) {
@@ -577,11 +677,11 @@ function step(dt) {
       if (d < R + .3 && d > .001 && !(t.rest > clock)) { hit(ox / d, oz / d, 3 + Math.abs(t.speed) * along * .4); t.rest = clock + .7 }
     }
     if (t.what === 'pusher' && dy < 2.6) {
-      const m = Math.sin(t.phase + clock * (1.1 + level * .2)) * t.reach, ox = dx - Math.cos(t.p.a) * m, oz = dz - Math.sin(t.p.a) * m, d = Math.hypot(ox, oz)
+      const m = Math.sin(t.phase + clock * (1.1 + Math.min(level, 2) * .2)) * t.reach, ox = dx - Math.cos(t.p.a) * m, oz = dz - Math.sin(t.p.a) * m, d = Math.hypot(ox, oz)
       if (d < R + t.r && d > .001 && !(t.rest > clock)) { hit(ox / d, oz / d, 3.8); t.rest = clock + .6 }
     }
     if (t.what === 'wind' && near >= t.from && near < t.to) {
-      const gust = Math.max(0, Math.sin(clock * 1.5)) * (4.4 + level * .7) * t.side
+      const gust = Math.max(0, Math.sin(clock * 1.5)) * (4.4 + Math.min(level, 2) * .7) * t.side
       vel.x += Math.cos(t.p.a) * gust * dt; vel.z += Math.sin(t.p.a) * gust * dt; wobble += Math.abs(gust) * dt * .018
     }
   }
@@ -589,39 +689,27 @@ function step(dt) {
   if (wobble >= 1) return lose('Pip slipped!')
   if (pos.y < world.path[near].y - 5) return lose('Into the clouds!')
   // Rolling
+  roll += speed * dt / R * 1.35
   if (speed > .01) { const axis = V(vel.z, 0, -vel.x).normalize(); ball.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(axis, speed * dt / R)) }
   const way = world.path[Math.min(world.path.length - 1, near + 4)].a
   yaw += (way - yaw) * Math.min(1, dt * 2.6)
   lean.x += (clamp(-vel.x * .035 + ax * .1, -.35, .35) - lean.x) * Math.min(1, dt * 7); lean.z += (clamp(-vel.z * .035 + az * .1, -.35, .35) - lean.z) * Math.min(1, dt * 7)
   if (speed > .8) { let d = Math.atan2(vel.x, -vel.z) - facing; d = Math.atan2(Math.sin(d), Math.cos(d)); facing += d * Math.min(1, dt * 6) }
 }
-// Every tenth coin
-let jokeEnds = 0
-function joke() { state = 'joke'; $('joke').hidden = false; shake = .9; evilLaugh(); clearTimeout(jokeEnds); jokeEnds = setTimeout(endJoke, 3400) }
-function endJoke() { clearTimeout(jokeEnds); $('joke').hidden = true; if (state === 'joke') state = 'play' }
-$('joke').onclick = endJoke
-/** Mwa-ha-ha-ha: a rough low voice through the shapes of an open mouth. */
-function evilLaugh() {
-  if (!audio) return
-  const start = audio.currentTime + .25, out = audio.createGain(), echo = audio.createDelay(1), back = audio.createGain(); out.gain.value = .5; echo.delayTime.value = .17; back.gain.value = .32
-  out.connect(audio.destination); out.connect(echo).connect(back).connect(echo); back.connect(audio.destination)
-  const breath = audio.createBuffer(1, audio.sampleRate * .5, audio.sampleRate), d = breath.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
-  const ha = (at, long, high, low, loud) => {
-    const mouth = audio.createGain(); mouth.gain.setValueAtTime(.0001, at); mouth.gain.linearRampToValueAtTime(loud, at + .035); mouth.gain.setValueAtTime(loud, at + long * .45); mouth.gain.exponentialRampToValueAtTime(.0001, at + long); mouth.connect(out)
-    const shapes = [[720, 7, 1], [1150, 9, .6], [2500, 10, .22]].map(([f, q, g]) => { const b = audio.createBiquadFilter(), v = audio.createGain(); b.type = 'bandpass'; b.frequency.setValueAtTime(f * .6, at); b.frequency.linearRampToValueAtTime(f, at + .06); b.Q.value = q; v.gain.value = g * 3; b.connect(v).connect(mouth); return b })
-    for (const [kind, by, g] of [['sawtooth', 1, .6], ['sawtooth', 1.012, .5], ['square', .5, .35]]) { const o = audio.createOscillator(), v = audio.createGain(); o.type = kind; v.gain.value = g; o.frequency.setValueAtTime(high * by, at); o.frequency.exponentialRampToValueAtTime(low * by, at + long); o.connect(v); shapes.forEach(b => v.connect(b)); o.start(at); o.stop(at + long + .02) }
-    const h = audio.createBufferSource(), hg = audio.createGain(); h.buffer = breath; hg.gain.setValueAtTime(.5, at - .05); hg.gain.exponentialRampToValueAtTime(.01, at + .09); h.connect(hg); shapes.forEach(b => hg.connect(b)); h.start(at - .05); h.stop(at + .12)
-  }
-  ha(start, .5, 105, 175, .8)
-  for (let i = 0; i < 9; i++) ha(start + .56 + i * .235, i === 8 ? .75 : .2, 205 - i * 11, 150 - i * 9, .95 - i * .03)
+// Every tenth coin: top speed, hearts and a flower
+const RUSH = 4.5
+function love() {
+  rush = RUSH; kick = 1; wobble = 0; $('love').hidden = false
+  wave(pos.x, pos.y - .8, pos.z, '#ff5fa8', 9); for (let i = 0; i < 14; i++) dropHeart(); chime([659, 831, 988, 1319, 1661]); say('MAX SPEED!', 1400); buzz(30)
 }
+function hideLove() { $('love').hidden = true }
 function win() {
-  state = 'won'; chime([523, 659, 784, 1047, 1319]); for (const c of ['#ffd24a', '#ff8fb4', '#8dffd0']) burst(30, pos.x, pos.y + 1, pos.z, c, { speed: 7, up: 11, size: .2, life: 1.8, heavy: 9 })
+  rush = 0; hideLove(); state = 'won'; chime([523, 659, 784, 1047, 1319]); for (const c of ['#ffd24a', '#ff8fb4', '#8dffd0']) burst(30, pos.x, pos.y + 1, pos.z, c, { speed: 7, up: 11, size: .2, life: 1.8, heavy: 9 })
   const old = best[level], record = !old || clock < old.time
   best[level] = { time: record ? clock : old.time, stars: Math.max(got, old?.stars || 0) }; keep()
   say('You made it!', 1500)
   const text = `${LEVELS[level].name} in ${clock.toFixed(1)} s, ${got} of ${world.stars} stars, ${rich10} coins, ${falls} ${falls === 1 ? 'fall' : 'falls'}.${record && old ? ' New best time!' : ''}`
-  setTimeout(() => state === 'won' && menu(text, level < 2 ? level + 1 : level), 1500)
+  setTimeout(() => state === 'won' && menu(text, level < LEVELS.length - 1 ? level + 1 : level), 1500)
 }
 
 // ---- Menu
@@ -630,7 +718,7 @@ function menu(text, pick = chosen) {
   state = 'menu'; chosen = pick; $('hud').hidden = true; $('menu').hidden = false
   $('tale').textContent = text || 'Help Pip bring the lantern moon home.'
   $('levels').replaceChildren(...LEVELS.map((L, i) => {
-    const b = document.createElement('button'), s = document.createElement('small'), open = !i || best[i - 1]
+    const b = document.createElement('button'), s = document.createElement('small'), open = true
     b.textContent = L.name; s.textContent = best[i] ? `${best[i].time.toFixed(1)} s · ★${best[i].stars}` : open ? 'New' : 'Locked'; b.append(s)
     b.disabled = !open; b.setAttribute('aria-pressed', i === chosen); b.onclick = () => { chosen = i; menu(text, i) }
     return b
@@ -639,7 +727,7 @@ function menu(text, pick = chosen) {
   if (level !== chosen || !world) build(chosen)
   place(7)
 }
-$('how').textContent = matchMedia('(pointer: coarse)').matches ? 'Drag anywhere to roll. Tap Jump for gaps.' : 'Arrow keys or WASD to roll, Space to jump.'
+$('how').textContent = matchMedia('(pointer: coarse)').matches ? 'Drag to roll. Jump twice to double jump. SUPER flies.' : 'WASD to roll, Space to jump, E for super. Game controllers work.'
 const wake = () => { try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume() } catch {} }
 let paused = false
 $('play').onclick = () => { wake(); if (paused) { paused = false; state = 'play'; $('menu').hidden = true; $('hud').hidden = false } else begin(chosen) }
@@ -653,7 +741,17 @@ document.addEventListener('visibilitychange', () => document.hidden && pause())
 
 // ---- Touch and keys
 const jump = () => { if (state === 'play') wantJump = .16 }
-$('jump').addEventListener('pointerdown', e => { e.preventDefault(); wake(); jump() })
+function superJump() {
+  if (state !== 'play' || charge < 1 || flying > 0) return
+  charge = 0; vel.y = 16; ground = false; coyote = 0; air2 = 0; flying = 4; flip = 1; kick = 1; shake = .45; held = true
+  wave(pos.x, pos.y - .9, pos.z, '#ffd24a', 11); wave(pos.x, pos.y - .9, pos.z, '#ff5fd2', 7); burst(60, pos.x, pos.y - .6, pos.z, '#ffb52a', { speed: 9, up: 5, size: .13, life: 1, heavy: 6 })
+  chime([392, 523, 784, 1047]); tone(120, .8, 'sawtooth', .09, 800); say('SUPER JUMP!', 1200); buzz(40)
+}
+const buzz = ms => { try { navigator.vibrate?.(ms) } catch {} }
+$('jump').addEventListener('pointerdown', e => { e.preventDefault(); wake(); held = true; jump() })
+for (const n of ['pointerup', 'pointercancel', 'pointerleave']) $('jump').addEventListener(n, () => { if (held && flying <= 0 && vel.y > 4) vel.y *= .62; held = false })
+$('super').addEventListener('pointerdown', e => { e.preventDefault(); wake(); superJump() })
+for (const n of ['pointerup', 'pointercancel', 'pointerleave']) $('super').addEventListener(n, () => { held = false })
 let finger = null
 renderer.domElement.addEventListener('pointerdown', e => {
   if (state !== 'play' || finger !== null) return
@@ -663,8 +761,14 @@ renderer.domElement.addEventListener('pointerdown', e => {
 let finger0 = [0, 0]
 function move(e) {
   if (e.pointerId !== finger) return
-  let x = (e.clientX - finger0[0]) / 52, y = (e.clientY - finger0[1]) / 52; const d = Math.hypot(x, y); if (d > 1) { x /= d; y /= d }
-  input.x = x; input.y = -y; $('stick').firstElementChild.style.transform = `translate(${x * 46}px,${y * 46}px)`
+  const reach = Math.min(innerWidth, innerHeight) >= 700 ? 74 : 56
+  let x = (e.clientX - finger0[0]) / reach, y = (e.clientY - finger0[1]) / reach; let d = Math.hypot(x, y)
+  if (d > 1) { // the stick comes along, so turning back answers at once
+    finger0[0] += x / d * (d - 1) * reach; finger0[1] += y / d * (d - 1) * reach; x /= d; y /= d; d = 1
+    $('stick').style.left = finger0[0] + 'px'; $('stick').style.top = finger0[1] + 'px'
+  }
+  const k = d < .08 ? 0 : Math.pow((d - .08) / .92, 1.25) / d
+  input.x = x * k; input.y = -y * k; $('stick').firstElementChild.style.transform = `translate(${x * reach * .82}px,${y * reach * .82}px)`
 }
 const release = e => { if (e.pointerId !== finger) return; finger = null; input.x = input.y = 0; $('stick').hidden = true }
 renderer.domElement.addEventListener('pointermove', move)
@@ -673,6 +777,7 @@ document.addEventListener('touchmove', e => e.preventDefault(), { passive: false
 addEventListener('keydown', e => {
   if (e.code === 'Space' && state === 'play') { e.preventDefault(); if (!e.repeat) jump() }
   if (e.code === 'Escape') pause()
+  if ((e.code === 'ShiftLeft' || e.code === 'KeyE') && !e.repeat) superJump()
   if (e.code.startsWith('Arrow') && state === 'play') e.preventDefault()
   keys.add(e.code)
 })
@@ -681,8 +786,20 @@ addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', ()
 // ---- Every frame
 let last = performance.now(), left = 0
 const eye = V(0, 6, 9), aim = V(0, 0, 0)
+let was = [], padding = false
+function gamepad() {
+  const p = [...(navigator.getGamepads?.() || [])].find(Boolean); if (!p) return
+  const b = p.buttons.map(k => k.pressed), dz = v => Math.abs(v || 0) < .15 ? 0 : v, x = dz(p.axes[0]) + (b[15] ? 1 : 0) - (b[14] ? 1 : 0), y = -dz(p.axes[1]) + (b[12] ? 1 : 0) - (b[13] ? 1 : 0), down = i => b[i] && !was[i]
+  if (finger === null) { if (x || y) { input.x = x; input.y = y; padding = true } else if (padding) { input.x = input.y = 0; padding = false } }
+  if (down(0)) { wake(); if (state === 'play') { held = true; jump() } else if (state === 'menu' || state === 'paused') $('play').click() }
+  if (!b[0] && was[0]) held = false
+  if (down(1) || down(2) || down(3) || down(7)) superJump()
+  if (down(9)) pause()
+  was = b
+}
 function frame(now) {
   requestAnimationFrame(frame)
+  gamepad()
   const dt = clamp((now - last) / 1000, 0, .05), t = now / 1000; last = now
   if (state === 'play') { left += dt; while (left > 1 / 120 && state === 'play') { left -= 1 / 120; step(1 / 120) } }
   if (state === 'fall') {
@@ -706,6 +823,20 @@ function frame(now) {
   if (state === 'play' && ground && Math.hypot(vel.x, vel.z) > 5 && Math.random() < dt * 16) burst(1, pos.x, pos.y - .85, pos.z, '#cfc6ee', { speed: .7, up: .7, size: .5 })
   driftMotes(dt); shake = Math.max(0, shake - dt * 1.4)
   sun.target.position.copy(pos); sun.position.copy(pos).add(sunWay)
+  // Trails, rings, bubble, wheel and buttons
+  const speedNow = Math.hypot(vel.x, vel.z)
+  if (state === 'play' && (flying > 0 || boost > 0 || rush > 0)) for (let i = 0; i < 3; i++) burst(1, pos.x + (Math.random() - .5) * 1.2, pos.y + (Math.random() - .5), pos.z + (Math.random() - .5) * 1.2, `hsl(${(t * 420 + i * 90) % 360 | 0}, 100%, 65%)`, { speed: .5, up: .4, size: .16, life: .5 })
+  if (state === 'play' && magnet && Math.random() < dt * 20) burst(1, pos.x, pos.y, pos.z, '#ff7a7a', { speed: 4, up: 1, size: .14, life: .4, heavy: .1 })
+  rings.forEach(m => { if (!m.visible) return; m.userData.life -= dt * 1.9; const k = m.userData.life; m.visible = k > 0; m.scale.setScalar(1 + (1 - k) * m.userData.big); m.material.opacity = Math.max(0, k) })
+  bubble.visible = !!shield; bubble.material.opacity = .16 + Math.sin(t * 5) * .06
+  flip = Math.max(0, flip - dt * 1.9); if (flip && !calm && state === 'play') pip.rotateOnAxis(V(1, 0, 0), (1 - flip) * Math.PI * 2)
+  tyre.rotation.set(0, -facing + Math.PI / 2, 0); tyreSpin.rotation.z = -roll * Math.sign(1)
+  world.extras.forEach(e => { if (e.kind === 'magnet' || e.kind === 'shield') { e.g.rotation.y = t * 2; e.g.position.y = e.p.y + Math.sin(t * 3 + e.at) * .15 } else if (e.kind === 'pad') e.g.scale.y = clock - e.used < .4 ? 2.2 - (clock - e.used) * 3 : 1 })
+  kick = Math.max(0, kick - dt * .9)
+  const wide = (camera.aspect < 1 ? 70 : 56) + (calm ? 0 : kick * 14 + Math.min(14, Math.max(0, speedNow - 6) * 1.6))
+  if (Math.abs(camera.fov - wide) > .05) { camera.fov += (wide - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix() }
+  $('super').style.setProperty('--fill', charge * 100 + '%'); $('super').classList.toggle('ready', charge >= 1)
+  driftHearts(dt, t)
   // Moving things
   const time = state === 'play' || state === 'won' ? clock : clock + (state === 'menu' ? t : 0)
   world.coins.forEach((c, i) => {
@@ -716,7 +847,7 @@ function frame(now) {
     if (th.what === 'star') { th.m.rotation.y = t * 2; th.m.position.y = 1.7 + Math.sin(t * 2.5) * .15 }
     if (th.what === 'gate' || th.what === 'end') th.m.rotation.z = calm ? 0 : t * .3
     if (th.what === 'beam') th.arm.rotation.y = -(th.phase + time * th.speed)
-    if (th.what === 'pusher') th.m.position.x = Math.sin(th.phase + time * (1.1 + level * .2)) * th.reach
+    if (th.what === 'pusher') th.m.position.x = Math.sin(th.phase + time * (1.1 + Math.min(level, 2) * .2)) * th.reach
     if (th.what === 'wind') {
       const gust = Math.max(0, Math.sin(time * 1.5)), w = th.p.w + 5, long = th.to - th.from
       th.lines.material.opacity = gust * .65
@@ -741,13 +872,16 @@ function frame(now) {
 }
 let slow = 16, before = performance.now(), turned = before
 const NAMES = { auto: 'Auto', high: 'High', light: 'Light' }
-function options() { $('gfx').textContent = 'Graphics: ' + NAMES[prefs.graphics]; $('music').textContent = 'Music: ' + (prefs.music ? 'On' : 'Off') }
-function applyGraphics() { slow = 16; turned = performance.now(); graphics(prefs.graphics !== 'light', 2) }
+function options() { $('gfx').textContent = 'Graphics: ' + NAMES[prefs.graphics]; $('music').textContent = 'Music: ' + (prefs.music ? 'On' : 'Off'); $('wheel').textContent = 'Wheel: ' + WHEELS[(prefs.wheel || 0) % WHEELS.length][0]; $('hand').textContent = 'Buttons: ' + (prefs.left ? 'Left' : 'Right'); document.body.classList.toggle('lefty', !!prefs.left); wearWheel() }
+// A large screen has many more dots to draw, so it gets slightly softer ones and stays quick
+function applyGraphics() { slow = 16; turned = performance.now(); graphics(prefs.graphics !== 'light', Math.min(innerWidth, innerHeight) >= 700 ? 1.4 : 2) }
 $('gfx').onclick = () => { prefs.graphics = { auto: 'high', high: 'light', light: 'auto' }[prefs.graphics]; keepPrefs(); options(); applyGraphics() }
 $('music').onclick = () => { wake(); prefs.music = !prefs.music; keepPrefs(); options() }
+$('wheel').onclick = () => { prefs.wheel = ((prefs.wheel || 0) + 1) % WHEELS.length; keepPrefs(); options() }
+$('hand').onclick = () => { prefs.left = !prefs.left; keepPrefs(); options() }
 options(); applyGraphics(); $('wait').hidden = true; menu(); requestAnimationFrame(frame)
 // For testing from the console
-window.moonroller = { get now() { return { state, coins: rich10, near, home, clock, got, falls, wobble, ground, pos, vel, yaw, end: world.path.length } }, input, jump, step, begin, place, path: () => world.path, things: () => world.things, coins: () => world.coins, coinsHere: () => world.coins.length, floor }
+window.moonroller = { superJump, get now() { return { rush, charge, flying, magnet, shield, state, coins: rich10, near, home, clock, got, falls, wobble, ground, pos, vel, yaw, end: world.path.length } }, input, jump, step, begin, place, path: () => world.path, things: () => world.things, coins: () => world.coins, coinsHere: () => world.coins.length, floor }
 }
 </script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {})</script>
