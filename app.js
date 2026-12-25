@@ -450,12 +450,11 @@ function settingsSheet() {
   const result = note('')
   const test = async () => {
     if (key.value.trim()) { settings.key = key.value.trim(); key.value = ''; save(); paint() }
-    if (!settings.key) { result.textContent = 'Paste your key first.'; return }
     result.textContent = 'Testing…'
     try {
-      await complete({ key: settings.key, model: settings.model, messages: [{ role: 'user', content: 'Reply with the single word: ready' }], tools: [], onText() {} })
+      await complete({ key: settings.key || 'none', model: settings.model, messages: [{ role: 'user', content: 'Reply with the single word: ready' }], tools: [], onText() {} })
       result.textContent = 'Connected. JARVIS is ready.'
-    } catch (error) { result.textContent = error.message }
+    } catch (error) { result.textContent = !settings.key && error.kind === 'key' ? 'I can reach Google. Now paste your key above and test again.' : error.message }
   }
   const text = (name, label) => el('input', { value: settings[name], ariaLabel: label, autocapitalize: 'none', autocomplete: 'off', onchange() { settings[name] = this.value.trim() || start.settings[name]; save(); paint() } })
   const choice = (name, options, label) => {
